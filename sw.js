@@ -1,5 +1,5 @@
-/* Horta 3.0. Guarda só a tela do app; plantas e fotos vêm sempre da nuvem. */
-const CX='horta-3.0',TELA=['./','manifest.webmanifest','icone-192.png'];
+/* Horta 3.1. Guarda só a tela do app; plantas e fotos vêm sempre da nuvem. */
+const CX='horta-3.1',TELA=['./','manifest.webmanifest','icone-192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CX).then(c=>c.addAll(TELA)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('horta-')&&x!==CX).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
